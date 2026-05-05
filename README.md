@@ -9,8 +9,18 @@ Template de e-commerce com Next.js, PostgreSQL e Prisma ORM.
 - Prisma ORM 7
 - PostgreSQL 17
 - Docker Compose
+- Stripe Checkout
 - Biome
 - Tailwind CSS 4
+
+## Funcionalidades
+
+- Vitrine responsiva com busca e filtros por categoria, tipo, preço e ordenação
+- Produtos mockados por seed, com imagens, tags, estoque e destaques
+- Cadastro, login, logout e sessão persistida no banco
+- Checkout modular com providers `MOCK`, `MANUAL` e `STRIPE`
+- Webhook Stripe para reconciliar checkout concluído
+- Área autenticada para acompanhar pedidos e status
 
 ## Requisitos
 
@@ -31,6 +41,9 @@ Variáveis principais:
 ```env
 DATABASE_URL="postgresql://ecommerce:ecommerce@localhost:5432/ecommerce?schema=public"
 DATABASE_POOL_SIZE=10
+APP_URL="http://localhost:3000"
+STRIPE_SECRET_KEY=""
+STRIPE_WEBHOOK_SECRET=""
 ```
 
 ## Subir com Docker
@@ -41,11 +54,18 @@ O Compose sobe o PostgreSQL, espera o banco ficar saudável, aplica as migration
 docker compose up -d
 ```
 
+O comando também executa `prisma db seed`, então o catálogo e a conta demo são criados automaticamente.
+
 Serviços:
 
 - App: http://localhost:3000
 - Healthcheck: http://localhost:3000/api/health
 - PostgreSQL: localhost:5432
+
+Conta demo:
+
+- E-mail: `demo@commerce.local`
+- Senha: `Demo@12345`
 
 Para acompanhar logs:
 
@@ -80,6 +100,12 @@ Aplique migrations:
 pnpm db:migrate
 ```
 
+Preencha o banco com dados mock:
+
+```bash
+pnpm db:seed
+```
+
 Inicie o Next.js:
 
 ```bash
@@ -94,7 +120,30 @@ pnpm build
 pnpm db:generate
 pnpm db:migrate
 pnpm db:deploy
+pnpm db:seed
 pnpm db:studio
+```
+
+## Pagamentos
+
+O checkout usa providers internos em `src/lib/payments`.
+
+- `MOCK`: aprova o pagamento imediatamente para desenvolvimento.
+- `MANUAL`: cria o pedido com pagamento pendente.
+- `STRIPE`: cria uma Stripe Checkout Session e redireciona para a URL da Stripe.
+
+Para ativar Stripe, configure:
+
+```env
+APP_URL="http://localhost:3000"
+STRIPE_SECRET_KEY="sk_test_..."
+STRIPE_WEBHOOK_SECRET="whsec_..."
+```
+
+Webhook local:
+
+```bash
+stripe listen --forward-to localhost:3000/api/payments/stripe/webhook
 ```
 
 ## Prisma
