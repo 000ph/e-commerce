@@ -48,13 +48,13 @@ STRIPE_WEBHOOK_SECRET=""
 
 ## Subir com Docker
 
-O Compose sobe o PostgreSQL, espera o banco ficar saudável, aplica as migrations e inicia o servidor Next.js.
+O Compose sobe o PostgreSQL, espera o banco ficar saudável, roda o serviço `setup` para aplicar migrations/seed e inicia o servidor Next.js em uma imagem standalone.
 
 ```bash
 docker compose up -d
 ```
 
-O comando também executa `prisma db seed`, então o catálogo e a conta demo são criados automaticamente.
+O seed cria o catálogo mockado e a conta demo automaticamente.
 
 Serviços:
 
@@ -71,6 +71,12 @@ Para acompanhar logs:
 
 ```bash
 docker compose logs -f app
+```
+
+Para ver migrations e seed:
+
+```bash
+docker compose logs setup
 ```
 
 Para parar:
