@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-commerce
 
-## Getting Started
+Template de e-commerce com Next.js, PostgreSQL e Prisma ORM.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 com App Router
+- React 19
+- Prisma ORM 7
+- PostgreSQL 17
+- Docker Compose
+- Biome
+- Tailwind CSS 4
+
+## Requisitos
+
+- Node.js 24 ou compatível com o projeto
+- pnpm 10
+- Docker e Docker Compose
+
+## Variáveis de ambiente
+
+Use o arquivo de exemplo como referência:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Variáveis principais:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+DATABASE_URL="postgresql://ecommerce:ecommerce@localhost:5432/ecommerce?schema=public"
+DATABASE_POOL_SIZE=10
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Subir com Docker
 
-## Learn More
+O Compose sobe o PostgreSQL, espera o banco ficar saudável, aplica as migrations e inicia o servidor Next.js.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker compose up -d
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Serviços:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- App: http://localhost:3000
+- Healthcheck: http://localhost:3000/api/health
+- PostgreSQL: localhost:5432
 
-## Deploy on Vercel
+Para acompanhar logs:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+docker compose logs -f app
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para parar:
+
+```bash
+docker compose down
+```
+
+## Desenvolvimento local
+
+Suba apenas o banco:
+
+```bash
+docker compose up -d postgres
+```
+
+Instale dependências e gere o client Prisma:
+
+```bash
+pnpm install
+pnpm db:generate
+```
+
+Aplique migrations:
+
+```bash
+pnpm db:migrate
+```
+
+Inicie o Next.js:
+
+```bash
+pnpm dev
+```
+
+## Comandos úteis
+
+```bash
+pnpm lint
+pnpm build
+pnpm db:generate
+pnpm db:migrate
+pnpm db:deploy
+pnpm db:studio
+```
+
+## Prisma
+
+O schema fica em `prisma/schema.prisma`.
+
+O client é gerado em `src/generated/prisma` e não é versionado. A aplicação usa `src/lib/prisma.ts`, que mantém um singleton em desenvolvimento e usa o adapter oficial `@prisma/adapter-pg` com pool configurável por `DATABASE_POOL_SIZE`.
