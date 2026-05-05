@@ -3,8 +3,8 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 
 export const metadata: Metadata = {
-  title: "E-commerce",
-  description: "E-commerce minimalista com Next.js, Prisma e PostgreSQL",
+  title: "Linha Oito",
+  description: "Catálogo de objetos funcionais para rotina, casa e trabalho",
 };
 
 export default function RootLayout({

@@ -1,6 +1,6 @@
-# E-commerce
+# Linha Oito
 
-Template de e-commerce com Next.js, PostgreSQL e Prisma ORM.
+E-commerce de catálogo funcional com Next.js, PostgreSQL e Prisma ORM.
 
 ## Stack
 

@@ -1,9 +1,10 @@
-import { ShoppingCart, Sparkles } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import { createCheckoutAction } from "@/app/actions/checkout";
 import { formatCurrency, formatProductType } from "@/lib/format";
 
 type ProductCardProps = {
+  index: number;
   product: {
     id: string;
     name: string;
@@ -21,10 +22,23 @@ type ProductCardProps = {
   stripeEnabled: boolean;
 };
 
-export function ProductCard({ product, stripeEnabled }: ProductCardProps) {
+export function ProductCard({
+  index,
+  product,
+  stripeEnabled,
+}: ProductCardProps) {
   return (
-    <article className="group overflow-hidden rounded-lg border border-[#dfe5db] bg-[#fffdf8] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#e9efe7]">
+    <article className="group border border-[#25231d] bg-[#fffaf0] transition hover:-translate-y-0.5 hover:bg-white">
+      <div className="flex items-center justify-between border-[#25231d] border-b px-3 py-2 font-mono text-[11px] uppercase">
+        <span className="text-[#656257]">
+          {product.category?.slug ?? product.type.toLowerCase()}
+        </span>
+        <span className="text-[#25231d]">
+          Nº {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+
+      <div className="relative aspect-[5/4] overflow-hidden border-[#25231d] border-b bg-[#d9dfd0]">
         {product.imageUrl ? (
           <Image
             src={product.imageUrl}
@@ -32,55 +46,54 @@ export function ProductCard({ product, stripeEnabled }: ProductCardProps) {
             fill
             sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
             quality={88}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover saturate-[.92] transition duration-500 group-hover:saturate-100"
           />
         ) : null}
         {product.isFeatured ? (
-          <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-[#fffdf8]/92 px-2.5 py-1 font-medium text-[#20251f] text-xs backdrop-blur">
-            <Sparkles size={13} aria-hidden="true" />
-            Destaque
+          <span className="absolute bottom-3 left-3 border border-[#25231d] bg-[#f8dfc9] px-2.5 py-1 font-mono text-[#25231d] text-[11px] uppercase">
+            seleção
           </span>
         ) : null}
       </div>
 
       <div className="space-y-4 p-4">
         <div>
-          <div className="mb-2 flex flex-wrap gap-2">
-            <span className="rounded-full bg-[#e3efe7] px-2.5 py-1 text-[#1f584b] text-xs">
+          <div className="mb-3 flex flex-wrap gap-2 font-mono text-[11px] uppercase">
+            <span className="border border-[#d8cfbc] bg-[#f4efe2] px-2 py-1 text-[#103d35]">
               {formatProductType(product.type)}
             </span>
             {product.category ? (
-              <span className="rounded-full bg-[#f1e8df] px-2.5 py-1 text-[#8a4c36] text-xs">
+              <span className="border border-[#d8cfbc] bg-[#f6e3d3] px-2 py-1 text-[#b4462b]">
                 {product.category.name}
               </span>
             ) : null}
           </div>
-          <h2 className="font-semibold text-[#20251f] text-lg">
+          <h2 className="font-semibold text-[#25231d] text-xl leading-tight">
             {product.name}
           </h2>
           {product.subtitle ? (
-            <p className="text-[#667064] text-sm">{product.subtitle}</p>
+            <p className="mt-1 text-[#656257] text-sm">{product.subtitle}</p>
           ) : null}
         </div>
 
         {product.description ? (
-          <p className="line-clamp-2 min-h-10 text-[#667064] text-sm">
+          <p className="line-clamp-2 min-h-10 text-[#656257] text-sm">
             {product.description}
           </p>
         ) : null}
 
-        <div className="flex items-end justify-between gap-3">
+        <div className="grid grid-cols-[1fr_auto] items-end gap-3 border-[#d8cfbc] border-y py-3">
           <div>
-            <p className="font-semibold text-2xl text-[#20251f]">
+            <p className="font-semibold text-2xl text-[#25231d]">
               {formatCurrency(product.priceCents)}
             </p>
-            <p className="text-[#667064] text-xs">
+            <p className="font-mono text-[#656257] text-[11px] uppercase">
               {product.stock > 0
                 ? `${product.stock} em estoque`
                 : "Sem estoque"}
             </p>
           </div>
-          <p className="font-medium text-[#8a4c36] text-sm">
+          <p className="font-medium text-[#2d5d7c] text-sm">
             ★ {String(product.rating)}
           </p>
         </div>
@@ -93,7 +106,7 @@ export function ProductCard({ product, stripeEnabled }: ProductCardProps) {
           <select
             name="provider"
             defaultValue="MOCK"
-            className="h-10 rounded-md border border-[#dfe5db] bg-[#f8faf5] px-3 text-[#20251f] text-sm outline-none transition focus:border-[#173f35]"
+            className="h-10 border border-[#d8cfbc] bg-[#f4efe2] px-3 text-[#25231d] text-sm outline-none transition focus:border-[#25231d]"
           >
             <option value="MOCK">Pagamento simulado</option>
             <option value="MANUAL">Pagar depois</option>
@@ -104,7 +117,7 @@ export function ProductCard({ product, stripeEnabled }: ProductCardProps) {
           <button
             type="submit"
             disabled={product.stock <= 0}
-            className="flex h-10 items-center justify-center gap-2 rounded-md bg-[#173f35] px-4 font-medium text-sm text-white transition hover:bg-[#0f3028] disabled:cursor-not-allowed disabled:bg-[#c8cec4] disabled:text-[#667064]"
+            className="flex h-10 items-center justify-center gap-2 border border-[#25231d] bg-[#25231d] px-4 font-medium text-sm text-white transition hover:bg-[#103d35] disabled:cursor-not-allowed disabled:bg-[#d8cfbc] disabled:text-[#656257]"
           >
             <ShoppingCart size={16} aria-hidden="true" />
             Comprar
