@@ -4,6 +4,7 @@ FROM node:24-bookworm-slim AS base
 
 WORKDIR /app
 
+ARG PNPM_VERSION=10.33.2
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -11,7 +12,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates openssl \
   && rm -rf /var/lib/apt/lists/* \
-  && corepack enable
+  && corepack enable \
+  && corepack prepare "pnpm@${PNPM_VERSION}" --activate
 
 FROM base AS deps
 
@@ -41,6 +43,7 @@ COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
+COPY --from=builder /app/src/lib/auth/password.ts ./src/lib/auth/password.ts
 COPY --from=builder /app/src/generated/prisma ./src/generated/prisma
 
 EXPOSE 3000
