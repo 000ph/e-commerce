@@ -35,28 +35,28 @@ type OrderCardProps = {
 
 export function OrderCard({ order }: OrderCardProps) {
   return (
-    <article className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-col gap-4 border-zinc-100 border-b pb-5 sm:flex-row sm:items-start sm:justify-between">
+    <article className="rounded-lg border border-[#dfe5db] bg-[#fffdf8] p-5 shadow-sm">
+      <div className="flex flex-col gap-4 border-[#edf1ea] border-b pb-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-sm text-zinc-500">
+          <p className="text-[#667064] text-sm">
             {order.createdAt.toLocaleDateString("pt-BR", {
               day: "2-digit",
               month: "short",
               year: "numeric",
             })}
           </p>
-          <h2 className="mt-1 font-semibold text-xl text-zinc-950">
+          <h2 className="mt-1 font-semibold text-[#20251f] text-xl">
             {order.orderNumber ?? order.id}
           </h2>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-[#667064] text-sm">
             {formatOrderStatus(order.status)}
           </p>
         </div>
-        <div className="rounded-md bg-zinc-50 px-4 py-3 text-sm">
-          <p className="font-semibold text-zinc-950">
+        <div className="rounded-md bg-[#f8faf5] px-4 py-3 text-sm">
+          <p className="font-semibold text-[#20251f]">
             {formatCurrency(order.totalCents)}
           </p>
-          <p className="text-zinc-500">
+          <p className="text-[#667064]">
             {formatPaymentProvider(order.paymentProvider)} ·{" "}
             {formatPaymentStatus(order.paymentStatus)}
           </p>
@@ -66,7 +66,7 @@ export function OrderCard({ order }: OrderCardProps) {
       <div className="mt-5 space-y-4">
         {order.orderItems.map((item) => (
           <div key={item.product.name} className="flex gap-3">
-            <div className="size-16 overflow-hidden rounded-md bg-zinc-100">
+            <div className="size-16 overflow-hidden rounded-md bg-[#e9efe7]">
               {item.product.imageUrl ? (
                 <Image
                   src={item.product.imageUrl}
@@ -78,8 +78,8 @@ export function OrderCard({ order }: OrderCardProps) {
               ) : null}
             </div>
             <div>
-              <p className="font-medium text-zinc-950">{item.product.name}</p>
-              <p className="text-sm text-zinc-500">
+              <p className="font-medium text-[#20251f]">{item.product.name}</p>
+              <p className="text-[#667064] text-sm">
                 {item.quantity} unidade ·{" "}
                 {formatCurrency(item.unitCents, order.currency)}
               </p>

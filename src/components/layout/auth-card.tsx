@@ -22,10 +22,10 @@ export function AuthCard({
 }: AuthCardProps) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-16">
-      <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
+      <div className="rounded-lg border border-[#dfe5db] bg-[#fffdf8] p-6 shadow-sm">
         <div className="space-y-2">
-          <h1 className="font-semibold text-2xl text-zinc-950">{title}</h1>
-          <p className="text-sm text-zinc-600">{description}</p>
+          <h1 className="font-semibold text-2xl text-[#20251f]">{title}</h1>
+          <p className="text-[#667064] text-sm">{description}</p>
         </div>
 
         {error ? (
@@ -36,11 +36,11 @@ export function AuthCard({
 
         <div className="mt-6">{children}</div>
 
-        <p className="mt-6 text-center text-sm text-zinc-600">
+        <p className="mt-6 text-center text-[#667064] text-sm">
           {footerText}{" "}
           <Link
             href={footerHref}
-            className="font-medium text-zinc-950 underline underline-offset-4"
+            className="font-medium text-[#173f35] underline underline-offset-4"
           >
             {footerLabel}
           </Link>

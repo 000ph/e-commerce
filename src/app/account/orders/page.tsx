@@ -12,15 +12,15 @@ export default async function OrdersPage() {
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-medium text-[#4a6f2a] text-sm">Minha conta</p>
-          <h1 className="font-semibold text-3xl text-zinc-950">Pedidos</h1>
-          <p className="mt-2 text-zinc-600">
+          <p className="font-medium text-[#b65f43] text-sm">Minha conta</p>
+          <h1 className="font-semibold text-3xl text-[#20251f]">Pedidos</h1>
+          <p className="mt-2 text-[#667064]">
             Acompanhe pagamentos, preparação e entrega em um só lugar.
           </p>
         </div>
         <Link
           href="/#catalog"
-          className="inline-flex h-11 items-center justify-center rounded-md bg-zinc-950 px-5 font-medium text-sm text-white"
+          className="inline-flex h-11 items-center justify-center rounded-md bg-[#173f35] px-5 font-medium text-sm text-white"
         >
           Comprar novamente
         </Link>
@@ -33,16 +33,16 @@ export default async function OrdersPage() {
           ))}
         </div>
       ) : (
-        <div className="rounded-lg border border-dashed border-zinc-300 bg-white p-10 text-center">
+        <div className="rounded-lg border border-[#d7ded4] border-dashed bg-[#fffdf8] p-10 text-center">
           <PackageOpen
-            className="mx-auto text-zinc-400"
+            className="mx-auto text-[#7b8478]"
             size={42}
             aria-hidden="true"
           />
-          <h2 className="mt-4 font-semibold text-xl text-zinc-950">
+          <h2 className="mt-4 font-semibold text-[#20251f] text-xl">
             Nenhum pedido ainda
           </h2>
-          <p className="mt-2 text-zinc-600">
+          <p className="mt-2 text-[#667064]">
             Escolha um produto para criar seu primeiro pedido.
           </p>
         </div>

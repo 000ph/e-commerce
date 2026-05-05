@@ -8,11 +8,11 @@ type ProductGridProps = {
 export function ProductGrid({ products, stripeEnabled }: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-zinc-300 bg-white p-10 text-center">
-        <h2 className="font-semibold text-xl text-zinc-950">
+      <div className="rounded-lg border border-[#d7ded4] border-dashed bg-[#fffdf8] p-10 text-center">
+        <h2 className="font-semibold text-[#20251f] text-xl">
           Nenhum produto encontrado
         </h2>
-        <p className="mt-2 text-sm text-zinc-600">
+        <p className="mt-2 text-[#667064] text-sm">
           Ajuste a busca ou remova alguns filtros para ver mais opções.
         </p>
       </div>

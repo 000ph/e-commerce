@@ -28,38 +28,38 @@ export default async function RegisterPage({
       <form action={registerAction} className="space-y-4">
         <input type="hidden" name="next" value={next} />
         <label className="block">
-          <span className="font-medium text-sm text-zinc-800">Nome</span>
+          <span className="font-medium text-[#20251f] text-sm">Nome</span>
           <input
             name="name"
             required
-            className="mt-2 h-11 w-full rounded-md border border-zinc-200 bg-white px-3 text-sm outline-none transition focus:border-zinc-950"
+            className="mt-2 h-11 w-full rounded-md border border-[#dfe5db] bg-[#fffdf8] px-3 text-[#20251f] text-sm outline-none transition placeholder:text-[#7b8478] focus:border-[#173f35]"
             placeholder="Seu nome"
           />
         </label>
         <label className="block">
-          <span className="font-medium text-sm text-zinc-800">E-mail</span>
+          <span className="font-medium text-[#20251f] text-sm">E-mail</span>
           <input
             name="email"
             type="email"
             required
-            className="mt-2 h-11 w-full rounded-md border border-zinc-200 bg-white px-3 text-sm outline-none transition focus:border-zinc-950"
+            className="mt-2 h-11 w-full rounded-md border border-[#dfe5db] bg-[#fffdf8] px-3 text-[#20251f] text-sm outline-none transition placeholder:text-[#7b8478] focus:border-[#173f35]"
             placeholder="voce@email.com"
           />
         </label>
         <label className="block">
-          <span className="font-medium text-sm text-zinc-800">Senha</span>
+          <span className="font-medium text-[#20251f] text-sm">Senha</span>
           <input
             name="password"
             type="password"
             minLength={8}
             required
-            className="mt-2 h-11 w-full rounded-md border border-zinc-200 bg-white px-3 text-sm outline-none transition focus:border-zinc-950"
+            className="mt-2 h-11 w-full rounded-md border border-[#dfe5db] bg-[#fffdf8] px-3 text-[#20251f] text-sm outline-none transition placeholder:text-[#7b8478] focus:border-[#173f35]"
             placeholder="No mínimo 8 caracteres"
           />
         </label>
         <button
           type="submit"
-          className="h-11 w-full rounded-md bg-zinc-950 font-medium text-sm text-white transition hover:bg-zinc-800"
+          className="h-11 w-full rounded-md bg-[#173f35] font-medium text-sm text-white transition hover:bg-[#0f3028]"
         >
           Criar conta
         </button>

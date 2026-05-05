@@ -41,11 +41,13 @@ export function OrderStatusTimeline({ status }: { status: OrderStatus }) {
           <li key={step} className="flex items-center gap-2 text-xs">
             <span
               className={`size-2.5 rounded-full ${
-                isDone ? "bg-[#4a6f2a]" : "bg-zinc-200"
+                isDone ? "bg-[#2f6f5e]" : "bg-[#d7ded4]"
               }`}
             />
             <span
-              className={isDone ? "font-medium text-zinc-950" : "text-zinc-500"}
+              className={
+                isDone ? "font-medium text-[#20251f]" : "text-[#667064]"
+              }
             >
               {formatOrderStatus(step)}
             </span>

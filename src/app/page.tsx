@@ -36,7 +36,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
   return (
     <main className="flex-1">
-      <section className="relative min-h-[540px] overflow-hidden bg-zinc-950 text-white">
+      <section className="relative min-h-[540px] overflow-hidden bg-[#14221d] text-white">
         {featured?.imageUrl ? (
           <Image
             src={featured.imageUrl}
@@ -44,14 +44,14 @@ export default async function Home({ searchParams }: HomeProps) {
             fill
             priority
             sizes="100vw"
-            className="absolute inset-0 h-full w-full object-cover opacity-45"
+            className="absolute inset-0 h-full w-full object-cover opacity-55"
           />
         ) : null}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,9,11,.88),rgba(9,9,11,.42),rgba(9,9,11,.18))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,34,29,.94),rgba(20,34,29,.58),rgba(20,34,29,.22))]" />
 
         <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="mb-4 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 font-medium text-sm backdrop-blur">
+            <p className="mb-4 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 font-medium text-sm text-[#f8f4e8] backdrop-blur">
               Curadoria funcional para rotina, casa e trabalho
             </p>
             <h1 className="font-semibold text-5xl leading-tight tracking-normal sm:text-6xl">
@@ -64,7 +64,7 @@ export default async function Home({ searchParams }: HomeProps) {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#catalog"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-white px-5 font-medium text-sm text-zinc-950 transition hover:bg-zinc-100"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#f8f4e8] px-5 font-medium text-sm text-[#173f35] transition hover:bg-white"
               >
                 Ver produtos
                 <ArrowRight size={16} aria-hidden="true" />
@@ -80,31 +80,31 @@ export default async function Home({ searchParams }: HomeProps) {
         </div>
       </section>
 
-      <section className="border-zinc-200 border-b bg-white">
+      <section className="border-[#dfe5db] border-b bg-[#fffdf8]">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-5 sm:grid-cols-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <ShieldCheck
-              className="text-[#4a6f2a]"
+              className="text-[#2f6f5e]"
               size={22}
               aria-hidden="true"
             />
-            <p className="text-sm text-zinc-600">
+            <p className="text-sm text-[#667064]">
               Sessões seguras e dados mínimos no cliente.
             </p>
           </div>
           <div className="flex items-center gap-3">
             <SlidersHorizontal
-              className="text-[#4a6f2a]"
+              className="text-[#2f6f5e]"
               size={22}
               aria-hidden="true"
             />
-            <p className="text-sm text-zinc-600">
+            <p className="text-sm text-[#667064]">
               Busca com preço, categoria, tipo e ordenação.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <Truck className="text-[#4a6f2a]" size={22} aria-hidden="true" />
-            <p className="text-sm text-zinc-600">
+            <Truck className="text-[#2f6f5e]" size={22} aria-hidden="true" />
+            <p className="text-sm text-[#667064]">
               Status do pedido do pagamento à entrega.
             </p>
           </div>
@@ -114,12 +114,12 @@ export default async function Home({ searchParams }: HomeProps) {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-medium text-[#4a6f2a] text-sm">Catalogo</p>
-            <h2 className="font-semibold text-3xl text-zinc-950">
+            <p className="font-medium text-[#b65f43] text-sm">Catálogo</p>
+            <h2 className="font-semibold text-3xl text-[#20251f]">
               Escolha com precisão
             </h2>
           </div>
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-[#667064]">
             {products.length} produtos encontrados
           </p>
         </div>
